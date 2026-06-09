@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>จัดฟันใส ปรึกษาเบื้องต้นฟรี | Clinic Funnel TH</title>
+    <meta
+      name="description"
+      content="จองคิวปรึกษาจัดฟันใสผ่าน LINE ได้ทันที พร้อมโปรสำหรับผู้รับบริการใหม่"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <main class="layout">
+      <section class="hero card">
+        <p class="badge">Dental Campaign</p>
+        <h1>จัดฟันใส ปรึกษาเบื้องต้นฟรี</h1>
+        <p class="lead">
+          ทีมแพทย์วางแผนการรักษาเฉพาะบุคคล พร้อมโปรเคสใหม่เดือนนี้ ทัก LINE
+          แล้วรับคำแนะนำเบื้องต้นได้ทันที
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#lead-form">รับสิทธิ์ผ่าน LINE</a>
+          <a class="btn btn-outline" href="#process">ดูขั้นตอน</a>
+        </div>
+        <ul class="trust">
+          <li>ดูแลโดยทีมแพทย์ประสบการณ์สูง</li>
+          <li>ติด BTS/MRT เดินทางสะดวก</li>
+          <li>มีแผนผ่อนชำระตามเงื่อนไข</li>
+        </ul>
+      </section>
+
+      <section class="offer card" id="process">
+        <h2>เริ่มต้นง่ายใน 3 ขั้นตอน</h2>
+        <div class="steps">
+          <article>
+            <span>1</span>
+            <h3>กรอกข้อมูลสั้นๆ</h3>
+            <p>แจ้งบริการที่สนใจและช่องทางติดต่อกลับ</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>ทีมงานติดต่อทันที</h3>
+            <p>รับข้อความตอบกลับใน LINE ภายในไม่กี่วินาที</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>เลือกเวลาปรึกษา</h3>
+            <p>จองคิวกับทีมงานตามเวลาที่สะดวก</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="form-wrap card" id="lead-form">
+        <h2>ลงทะเบียนรับโปรเคสใหม่</h2>
+        <p>ทีมงานจะติดต่อกลับเร็วที่สุดผ่านเบอร์โทรหรือ LINE</p>
+
+        <form id="clinic-lead-form" novalidate>
+          <label>
+            ชื่อ-นามสกุล
+            <input
+              name="full_name"
+              required
+              minlength="2"
+              placeholder="เช่น ณัฐวุฒิ ใจดี"
+            />
+          </label>
+
+          <label>
+            เบอร์โทรศัพท์
+            <input name="phone" placeholder="08x-xxx-xxxx" />
+          </label>
+
+          <label>
+            LINE User ID (ถ้ามี)
+            <input
+              name="line_id"
+              placeholder="Uxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (ไม่ใช่ @lineid)"
+            />
+          </label>
+
+          <label>
+            สนใจบริการ
+            <select name="interest_service" required>
+              <option value="">เลือกบริการ</option>
+              <option value="จัดฟันใส">จัดฟันใส</option>
+              <option value="รากฟันเทียม">รากฟันเทียม</option>
+              <option value="ฟอกสีฟัน">ฟอกสีฟัน</option>
+            </select>
+          </label>
+
+          <label>
+            งบประมาณโดยประมาณ
+            <select name="budget_band">
+              <option value="">ยังไม่แน่ใจ</option>
+              <option value="ต่ำกว่า 30,000">ต่ำกว่า 30,000</option>
+              <option value="30,000 - 60,000">30,000 - 60,000</option>
+              <option value="มากกว่า 60,000">มากกว่า 60,000</option>
+            </select>
+          </label>
+
+          <label class="consent">
+            <input type="checkbox" name="consent_given" required />
+            ฉันยินยอมให้คลินิกเก็บ ใช้
+            และเปิดเผยข้อมูลส่วนบุคคลเพื่อการติดต่อกลับตามนโยบายความเป็นส่วนตัว
+          </label>
+
+          <button class="btn btn-primary" type="submit">
+            ส่งข้อมูลและรับสิทธิ์
+          </button>
+          <p id="form-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/main.js"></script>
+  </body>
+</html>

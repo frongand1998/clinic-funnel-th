@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Leads | Clinic Funnel TH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .admin-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .admin-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .admin-actions {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+      }
+
+      .filters {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+
+      .filters label {
+        min-width: 180px;
+      }
+
+      .table-wrap {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.84);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 980px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.62rem 0.72rem;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+        font-size: 0.93rem;
+      }
+
+      th {
+        background: #edf8f3;
+        color: #114135;
+        font-family: "Chakra Petch", sans-serif;
+      }
+
+      .status {
+        min-height: 1.2rem;
+        margin: 0;
+        font-weight: 600;
+      }
+
+      .status.error {
+        color: #af2d2d;
+      }
+
+      .status.success {
+        color: #0c664d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grain"></div>
+    <main class="layout">
+      <section class="card">
+        <div class="admin-top">
+          <div>
+            <p class="badge">Admin Console</p>
+            <h1
+              style="
+                margin: 0.45rem 0 0.2rem;
+                font-family: &quot;Chakra Petch&quot;, sans-serif;
+              "
+            >
+              Lead Data (LINE Admin Only)
+            </h1>
+            <p class="admin-meta" id="admin-meta">กำลังตรวจสอบสิทธิ์...</p>
+          </div>
+          <div class="admin-actions">
+            <a href="/" class="btn btn-outline">Home</a>
+            <button id="login-btn" class="btn btn-primary" type="button">
+              Login with LINE
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top: 0; margin-bottom: 0.6rem">Filters</h2>
+        <form id="filters-form" class="filters">
+          <label>
+            Stage
+            <select name="stage">
+              <option value="">all</option>
+              <option value="new">new</option>
+              <option value="contacted">contacted</option>
+              <option value="booked">booked</option>
+              <option value="showed">showed</option>
+              <option value="no-show">no-show</option>
+              <option value="won">won</option>
+              <option value="lost">lost</option>
+            </select>
+          </label>
+
+          <label>
+            Date (YYYY-MM-DD)
+            <input name="date" placeholder="2026-06-09" />
+          </label>
+
+          <label>
+            Limit
+            <input name="limit" type="number" min="1" max="200" value="20" />
+          </label>
+
+          <button class="btn btn-primary" type="submit">Load data</button>
+        </form>
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top: 0; margin-bottom: 0.6rem">Leads</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>LINE User ID</th>
+                <th>Service</th>
+                <th>Stage</th>
+                <th>Created At</th>
+              </tr>
+            </thead>
+            <tbody id="leads-body">
+              <tr>
+                <td colspan="7">ยังไม่มีข้อมูล</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script src="/admin.js"></script>
+  </body>
+</html>
